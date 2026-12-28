@@ -11,7 +11,9 @@ h1,h2{font-family:'Lilita One',Impact,sans-serif;font-weight:400;line-height:1.0
 .foto{width:220px;max-width:70%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--pink);box-shadow:0 0 0 8px var(--sol);margin:12px auto;display:block;animation:bal 1.2s ease-in-out infinite alternate}
 @keyframes bal{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 button{display:block;width:100%;margin:14px 0;padding:16px;border:0;border-radius:40px;background:var(--pink);color:#fff;font:900 19px Nunito,sans-serif;box-shadow:0 6px 0 #a30f55;cursor:pointer;transition:transform .15s}
-button:active{transform:translateY(5px);box-shadow:none}button:focus-visible{outline:3px solid #fff}button.alt{background:var(--mata);box-shadow:0 6px 0 #087054}
+button:active{transform:translateY(5px);box-shadow:none}button:focus-visible{outline:3px solid #fff}input{width:100%;margin-top:18px;padding:16px;border-radius:40px;border:3px solid var(--sol);font:600 18px Nunito,sans-serif;text-align:center}
+.zap{display:block;margin:14px 0;padding:16px;border-radius:40px;background:var(--mata);color:#fff;font-weight:900;text-decoration:none;box-shadow:0 6px 0 #087054}
+button.alt{background:var(--mata);box-shadow:0 6px 0 #087054}
 .tela{animation:pop .4s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.7);opacity:0}}
 .big{font-size:90px;animation:bal .6s ease-in-out infinite alternate}
 .card{background:var(--papel);color:var(--noite);border-radius:24px;padding:20px;border:5px dashed var(--pink)}.card h1{color:var(--pink)}
@@ -32,6 +34,7 @@ function p3(){tela('<div class="big">🍻</div><h2>Vai molhar o bico?</h2>'+btn(
 function resp(b){bebe=b;tela('<div class="big">'+(b?'📦':'😇')+'</div><h2>'+(b?'Então já sabe: 1 caixinha de cerveja e 1 mimo!':'Tá liberado da caixinha, mas capricha no mimo!')+'</h2>'+btn('Combinado 🤝','p4()'))}
 function p4(){tela('<div class="big">💃</div><h2>Como tá o teu forró?</h2>'+btn('Danço até o chão 🔥',"nivel('Pé de valsa confirmado! 🔥')")+btn('Dois pra lá, dois pra cá 😅',"nivel('Já dá pro gasto! 😎')",'alt')+btn('Só fico olhando 👀',"nivel('Hoje alguém te puxa pra dançar! 😂')"))}
 function nivel(t){tela('<div class="big">🕺</div><h2>'+t+'</h2>'+btn('Ver o convite completo 🎉','fim()'))}
-function fim(){festa();tela('<div class="card">'+F+'<h1>Resenha da Paula</h1><div class="data">Terça, dia 29/12<br>às 11 horas</div><p>📍 <b>Clube 2 Irmãos</b></p><p>🪗 Os melhores forrós<br>😎 Curtição e muita resenha</p><p>🍻 Quem for beber leva<br><b>1 caixinha de cerveja + 1 mimo 🎁</b></p><h2>Te espero lá! 💖</h2></div>'+btn('Soltar confete 🎊','festa()')+btn('Ver de novo 🔁','p1()','alt'))}
+function fim(){festa();tela('<div class="card">'+F+'<h1>Resenha da Paula</h1><div class="data">Terça, dia 29/12<br>às 11 horas</div><p>📍 <b>Clube 2 Irmãos</b></p><p>🪗 Os melhores forrós<br>😎 Curtição e muita resenha</p><p>🍻 Quem for beber leva<br><b>1 caixinha de cerveja + 1 mimo 🎁</b></p><h2>Te espero lá! 💖</h2></div>'+'<input id="nome" placeholder="Escreve teu nome aqui" aria-label="Teu nome" oninput="zap()"><a id="zap" class="zap" target="_blank" rel="noopener">Confirmar minha presença ✅</a>'+btn('Soltar confete 🎊','festa()')+btn('Ver de novo 🔁','p1()','alt'));zap()}
+function zap(){const n=document.getElementById('nome').value.trim();const t='Oi Paula! '+(n?'Aqui é '+n+'. ':'')+'Confirmo minha presença na Resenha da Paula, terça dia 29 às 11h! 🎉 '+(bebe?'Vou levar 1 caixinha de cerveja e 1 mimo 🍻🎁':'Vou de refri e levo um mimo caprichado 🥤🎁');document.getElementById('zap').href='https://wa.me/5597981034241?text='+encodeURIComponent(t)}
 p1();
 </script></body></html>
